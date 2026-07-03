@@ -23,6 +23,7 @@ sys.path.append(os.path.dirname(__file__))
 from dataset import ISICDataset, train_transform, val_transform
 # from model import UNet
 from model_pretrained import get_pretrained_unet
+from model_attention  import AttentionUNet
 # ─────────────────────────────────────────────
 # DICE LOSS
 # Standard loss for segmentation tasks
@@ -99,7 +100,7 @@ def dice_score(prediction, target, threshold=0.5):
 # TRAINING SETTINGS
 # Change these if needed
 # ─────────────────────────────────────────────
-
+MODEL_TYPE = "attention"
 # How many images to process at once
 BATCH_SIZE = 8
 
@@ -112,7 +113,7 @@ LEARNING_RATE = 1e-4
 PATIENCE      = 7 
 
 # Where to save the best model
-SAVE_PATH = "models/best_model.pth"
+SAVE_PATH = f"models/best_model_{MODEL_TYPE}.pth"
 
 # Data folder paths
 PROCESSED_DIR = "D:/ISIC_DATA/data/processed"
@@ -165,7 +166,21 @@ def train():
 
     # ── Step 5: Create model and move to device ──
     # model = UNet().to(device)
-    model = get_pretrained_unet(use_pretrained=True).to(device)
+    # model = get_pretrained_unet(use_pretrained=True).to(device)
+    # Change "pretrained" to "attention" or "scratch" to switch
+    
+
+    if MODEL_TYPE == "pretrained":
+     model = get_pretrained_unet(use_pretrained=True).to(device)
+    elif MODEL_TYPE == "attention":
+     model = AttentionUNet().to(device)
+    elif MODEL_TYPE == "scratch":
+     from model import UNet
+     model = UNet().to(device) 
+
+
+ 
+
     print(f"Model ready — {sum(p.numel() for p in model.parameters()):,} parameters")
 
     # ── Step 6: Create loss function and optimizer ──

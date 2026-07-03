@@ -5,3 +5,13 @@ albumentations
 gradio
 numpy
 Pillow
+matplotlib
+scipy
+opencv-python
+fastapi
+uvicorn
+python-multipart
+onnx
+onnxruntime
+jupyter
+ipykernel
